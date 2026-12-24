@@ -1,0 +1,103 @@
+{
+  "info": {
+    "description": "Converted by CVDatasetconv",
+    "version": "0.1.0",
+    "year": 2026
+  },
+  "licenses": [],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "market.png",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "id": 2,
+      "file_name": "street.png",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": 3,
+      "file_name": "yard.png",
+      "width": 400,
+      "height": 300
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        40.0,
+        30.0,
+        71.0,
+        191.0
+      ],
+      "segmentation": [],
+      "area": 13561.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        135.0,
+        110.0,
+        171.0,
+        96.0
+      ],
+      "segmentation": [],
+      "area": 16416.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 3,
+      "category_id": 3,
+      "bbox": [
+        50.0,
+        70.0,
+        141.0,
+        130.0
+      ],
+      "segmentation": [],
+      "area": 18330.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 3,
+      "category_id": 3,
+      "bbox": [
+        220.0,
+        100.0,
+        90.0,
+        120.0
+      ],
+      "segmentation": [],
+      "area": 10800.0,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "person",
+      "supercategory": ""
+    },
+    {
+      "id": 2,
+      "name": "car",
+      "supercategory": ""
+    },
+    {
+      "id": 3,
+      "name": "dog",
+      "supercategory": ""
+    }
+  ]
+}

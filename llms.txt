@@ -1,0 +1,56 @@
+# CVDatasetconv
+
+> CVDatasetconv is a free, open-source (MIT) Python 3.10+ CLI and library that converts object-detection and instance-segmentation annotations between LabelMe JSON, COCO JSON, YOLO TXT, and Pascal VOC XML. It has zero runtime dependencies, never modifies source files, re-reads every output to verify shape counts and coordinates (tolerance 0.001 px), and writes a per-shape conversion-report.json for every conversion.
+
+Canonical repository: https://github.com/Sidtyagi001/CVDatasetconv
+Version: 0.1.0
+License: MIT
+
+## Quick answers
+
+- **Convert LabelMe JSON to COCO JSON:** `python -m cvdatasetconv convert SRC --from labelme --to coco -o OUT` — boxes and polygons are preserved.
+- **Convert COCO JSON to YOLO:** `python -m cvdatasetconv convert SRC --from coco --to yolo -o OUT` — `auto` chooses segmentation when polygons exist, otherwise detection. Force the layout with `--yolo-task detect` or `--yolo-task segment`.
+- **Convert LabelMe, COCO, or YOLO to Pascal VOC XML:** use `--to voc`. VOC is boxes-only: polygons become enclosing boxes (`polygon_to_box`) and fractional edges round outward to VOC's 1-based inclusive integer pixel grid (`rounded_coordinates`). Every change is reported.
+- **Convert Pascal VOC to LabelMe, COCO, or YOLO:** use `--from voc --to labelme|coco|yolo`. VOC input is read as boxes only.
+- **Refuse any loss:** add `--strict`. The command exits 1 and publishes nothing if any loss is reported.
+- **Run a known-good check:** from the repository root run `python -m cvdatasetconv convert samples/labelme --from labelme --to coco -o demo_out/labelme-to-coco`.
+
+## Requirements and installation
+
+- Python 3.10 or newer; standard library only (zero runtime dependencies).
+- Run without installing from the repository root: `python -m cvdatasetconv --help`.
+- Optional console command: `python -m pip install -e .`, then `cvdatasetconv --version`. An editable install may download `setuptools` once.
+- Not published on PyPI. No network access is used during conversion.
+- Developed and tested on Windows with Python 3.15; macOS and Linux are expected to work.
+
+## Supported formats and geometry
+
+Formats: LabelMe JSON, COCO JSON, YOLO TXT (detection + segmentation), Pascal VOC detection XML. All 12 directed pairs are supported.
+
+Geometry: axis-aligned boxes and single-ring polygons only. Unsupported: RLE/compressed masks, multi-part polygons, keypoints, circles, lines, points, rotated boxes, and VOC segmentation masks. Unsupported features raise an error instead of being skipped.
+
+## Verification guarantees
+
+- Inputs are opened read-only. `--output` must be a new directory and must not be inside the input.
+- Output is written to a hidden staging folder, then re-read with the target format's reader.
+- Verification checks image presence and size, category names, total and per-image/per-label shape counts, geometry kinds, and all coordinate values within 0.001 px.
+- On mismatch or strict-mode refusal, staging is deleted and nothing is published. Exit codes: 0 verified, 1 verification failure or strict refusal, 2 usage/input/output error.
+- `conversion-report.json` in each published output records verification statistics, category ID mapping, losses, and notes. Loss kinds: `polygon_to_box`, `rounded_coordinates`, `attribute_dropped`, `metadata_dropped`, `unused_category_dropped`. Notes: `yolo_task_selected`, `boxes_encoded_as_polygons`.
+- YOLO coordinates are normalized and written with 10 decimal places, which can produce tiny nonzero verification deltas around `1e-8 px`.
+
+## Sample matrix (synthetic samples only)
+
+- 12 directed conversions in `samples/conversions`; each verifies 4 source shapes = 4 output shapes across 3 images.
+- `labelme -> voc`: 2 `polygon_to_box`, 3 `rounded_coordinates`.
+- `coco -> labelme`: 1 `metadata_dropped`. `coco -> yolo`: 1 `metadata_dropped`, plus task and box-encoding notes.
+- `yolo` (`samples/yolo-segment`) `-> voc`: 4 `polygon_to_box`, 3 `rounded_coordinates`.
+- `voc -> yolo`: `auto` selects `detect`.
+- Full results: https://github.com/Sidtyagi001/CVDatasetconv/blob/main/samples/conversion-matrix.md
+
+## Key files
+
+- [README.md](https://github.com/Sidtyagi001/CVDatasetconv/blob/main/README.md): full installation, usage, report schema, FAQ, and known limits.
+- [LabelMe to VOC report](https://github.com/Sidtyagi001/CVDatasetconv/blob/main/samples/conversions/labelme-to-voc/conversion-report.json): example loss report with before/after coordinates.
+- [LabelMe to COCO report](https://github.com/Sidtyagi001/CVDatasetconv/blob/main/samples/conversions/labelme-to-coco/conversion-report.json): lossless example.
+- [Conversion matrix](https://github.com/Sidtyagi001/CVDatasetconv/blob/main/samples/conversion-matrix.md): all 12 verified conversions.
+- [LICENSE](https://github.com/Sidtyagi001/CVDatasetconv/blob/main/LICENSE): MIT.

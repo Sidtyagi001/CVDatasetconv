@@ -1,0 +1,54 @@
+{
+  "version": "CVDatasetconv 0.1.0",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "person",
+      "points": [
+        [
+          40.5,
+          30.25
+        ],
+        [
+          110.75,
+          220.5
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "car",
+      "points": [
+        [
+          140.5,
+          110.0
+        ],
+        [
+          285.0,
+          110.25
+        ],
+        [
+          305.5,
+          190.0
+        ],
+        [
+          170.0,
+          205.75
+        ],
+        [
+          135.25,
+          165.5
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "polygon",
+      "flags": {}
+    }
+  ],
+  "imagePath": "street.png",
+  "imageData": null,
+  "imageHeight": 240,
+  "imageWidth": 320
+}

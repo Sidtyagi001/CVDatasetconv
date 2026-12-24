@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvdatasetconv"
+version = "0.1.0"
+description = "Convert LabelMe, COCO, YOLO, and Pascal VOC annotations with built-in verification and loss reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Siddharth Tyagi" }]
+keywords = [
+    "labelme",
+    "coco",
+    "yolo",
+    "pascal-voc",
+    "voc",
+    "annotation-converter",
+    "dataset-converter",
+    "object-detection",
+    "instance-segmentation",
+    "computer-vision",
+    "bounding-boxes",
+    "polygon",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Sidtyagi001/CVDatasetconv"
+Repository = "https://github.com/Sidtyagi001/CVDatasetconv"
+Issues = "https://github.com/Sidtyagi001/CVDatasetconv/issues"
+
+[project.scripts]
+cvdatasetconv = "cvdatasetconv.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cvdatasetconv*"]

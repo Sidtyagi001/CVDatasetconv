@@ -1,0 +1,42 @@
+{
+  "version": "CVDatasetconv 0.1.0",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "person",
+      "points": [
+        [
+          40.0,
+          30.0
+        ],
+        [
+          111.0,
+          221.0
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    },
+    {
+      "label": "car",
+      "points": [
+        [
+          135.0,
+          110.0
+        ],
+        [
+          306.0,
+          206.0
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "street.png",
+  "imageData": null,
+  "imageHeight": 240,
+  "imageWidth": 320
+}

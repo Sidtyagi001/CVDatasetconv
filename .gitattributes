@@ -1,0 +1,8 @@
+# Keep line endings consistent across platforms; images are copied byte-for-byte.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.webp binary

@@ -1,0 +1,49 @@
+{
+  "schema": "cvdatasetconv.conversion-report/1",
+  "tool": {
+    "name": "CVDatasetconv",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-24T09:30:17Z",
+  "source_format": "voc",
+  "target_format": "labelme",
+  "yolo_task": null,
+  "verification": {
+    "passed": true,
+    "source_shape_count": 4,
+    "output_shape_count": 4,
+    "shape_count_match": true,
+    "images_checked": 3,
+    "shape_counts_by_image": {
+      "street.png": 2,
+      "yard.png": 2
+    },
+    "shape_counts_by_label": {
+      "car": 1,
+      "dog": 2,
+      "person": 1
+    },
+    "coordinates_checked": 16,
+    "max_abs_coordinate_delta_px": 0.0,
+    "tolerance_px": 0.001
+  },
+  "category_mapping": [
+    {
+      "source_id": 1,
+      "name": "person",
+      "output_id": 1
+    },
+    {
+      "source_id": 2,
+      "name": "car",
+      "output_id": 2
+    },
+    {
+      "source_id": 3,
+      "name": "dog",
+      "output_id": 3
+    }
+  ],
+  "losses": [],
+  "notes": []
+}

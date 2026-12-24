@@ -1,0 +1,129 @@
+{
+  "info": {
+    "description": "Synthetic COCO sample for CVDatasetconv",
+    "version": "1.0",
+    "year": 2026
+  },
+  "licenses": [],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "street.png",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": 2,
+      "file_name": "yard.png",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "id": 3,
+      "file_name": "market.png",
+      "width": 256,
+      "height": 192
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        40.5,
+        30.25,
+        70.25,
+        190.25
+      ],
+      "segmentation": [],
+      "area": 13365.0625,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        135.25,
+        110.0,
+        170.25,
+        95.75
+      ],
+      "segmentation": [
+        [
+          140.5,
+          110.0,
+          285.0,
+          110.25,
+          305.5,
+          190.0,
+          170.0,
+          205.75,
+          135.25,
+          165.5
+        ]
+      ],
+      "area": 13548.71875,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        50.0,
+        70.5,
+        140.25,
+        129.5
+      ],
+      "segmentation": [
+        [
+          50.0,
+          80.0,
+          150.0,
+          70.5,
+          190.25,
+          140.0,
+          140.0,
+          200.0,
+          60.0,
+          180.5
+        ]
+      ],
+      "area": 13303.6875,
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        220.0,
+        100.0,
+        90.0,
+        120.0
+      ],
+      "segmentation": [],
+      "area": 10800.0,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "person",
+      "supercategory": ""
+    },
+    {
+      "id": 2,
+      "name": "car",
+      "supercategory": ""
+    },
+    {
+      "id": 3,
+      "name": "dog",
+      "supercategory": ""
+    }
+  ]
+}

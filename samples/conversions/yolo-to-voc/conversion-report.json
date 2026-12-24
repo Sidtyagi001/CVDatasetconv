@@ -1,0 +1,272 @@
+{
+  "schema": "cvdatasetconv.conversion-report/1",
+  "tool": {
+    "name": "CVDatasetconv",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-24T09:30:17Z",
+  "source_format": "yolo",
+  "target_format": "voc",
+  "yolo_task": null,
+  "verification": {
+    "passed": true,
+    "source_shape_count": 4,
+    "output_shape_count": 4,
+    "shape_count_match": true,
+    "images_checked": 3,
+    "shape_counts_by_image": {
+      "street.png": 2,
+      "yard.png": 2
+    },
+    "shape_counts_by_label": {
+      "car": 1,
+      "dog": 2,
+      "person": 1
+    },
+    "coordinates_checked": 16,
+    "max_abs_coordinate_delta_px": 0.0,
+    "tolerance_px": 0.001
+  },
+  "category_mapping": [
+    {
+      "source_id": 1,
+      "name": "person",
+      "output_id": 1
+    },
+    {
+      "source_id": 2,
+      "name": "car",
+      "output_id": 2
+    },
+    {
+      "source_id": 3,
+      "name": "dog",
+      "output_id": 3
+    }
+  ],
+  "losses": [
+    {
+      "kind": "polygon_to_box",
+      "message": "polygon was converted to its enclosing bounding box because Pascal VOC XML cannot store polygons",
+      "image": "street.png",
+      "shape_index": 1,
+      "label": "person",
+      "details": {
+        "source_geometry": "polygon",
+        "target_geometry": "box",
+        "source_bbox_px": [
+          40.5,
+          30.250000008,
+          110.75,
+          220.5
+        ],
+        "output_box_px": [
+          40.0,
+          30.0,
+          111.0,
+          221.0
+        ],
+        "output_bbox_voc": [
+          41,
+          31,
+          111,
+          221
+        ],
+        "source_point_count": 4
+      }
+    },
+    {
+      "kind": "rounded_coordinates",
+      "message": "box edges were rounded outward to VOC's integer 1-based inclusive pixel grid",
+      "image": "street.png",
+      "shape_index": 1,
+      "label": "person",
+      "details": {
+        "source_box_px": [
+          40.5,
+          30.250000008,
+          110.75,
+          220.5
+        ],
+        "output_box_px": [
+          40.0,
+          30.0,
+          111.0,
+          221.0
+        ],
+        "delta_px": {
+          "xmin": -0.5,
+          "ymin": -0.25000000800000066,
+          "xmax": 0.25,
+          "ymax": 0.5
+        },
+        "max_abs_delta_px": 0.5,
+        "output_bbox_voc": [
+          41,
+          31,
+          111,
+          221
+        ]
+      }
+    },
+    {
+      "kind": "polygon_to_box",
+      "message": "polygon was converted to its enclosing bounding box because Pascal VOC XML cannot store polygons",
+      "image": "street.png",
+      "shape_index": 2,
+      "label": "car",
+      "details": {
+        "source_geometry": "polygon",
+        "target_geometry": "box",
+        "source_bbox_px": [
+          135.25,
+          109.999999992,
+          305.5,
+          205.750000008
+        ],
+        "output_box_px": [
+          135.0,
+          110.0,
+          306.0,
+          206.0
+        ],
+        "output_bbox_voc": [
+          136,
+          111,
+          306,
+          206
+        ],
+        "source_point_count": 5
+      }
+    },
+    {
+      "kind": "rounded_coordinates",
+      "message": "box edges were rounded outward to VOC's integer 1-based inclusive pixel grid",
+      "image": "street.png",
+      "shape_index": 2,
+      "label": "car",
+      "details": {
+        "source_box_px": [
+          135.25,
+          109.999999992,
+          305.5,
+          205.750000008
+        ],
+        "output_box_px": [
+          135.0,
+          110.0,
+          306.0,
+          206.0
+        ],
+        "delta_px": {
+          "xmin": -0.25,
+          "ymin": 8.000000661922968e-09,
+          "xmax": 0.5,
+          "ymax": 0.24999999199999934
+        },
+        "max_abs_delta_px": 0.5,
+        "output_bbox_voc": [
+          136,
+          111,
+          306,
+          206
+        ]
+      }
+    },
+    {
+      "kind": "polygon_to_box",
+      "message": "polygon was converted to its enclosing bounding box because Pascal VOC XML cannot store polygons",
+      "image": "yard.png",
+      "shape_index": 1,
+      "label": "dog",
+      "details": {
+        "source_geometry": "polygon",
+        "target_geometry": "box",
+        "source_bbox_px": [
+          50.0,
+          70.5,
+          190.25,
+          200.00000000999998
+        ],
+        "output_box_px": [
+          50.0,
+          70.0,
+          191.0,
+          200.0
+        ],
+        "output_bbox_voc": [
+          51,
+          71,
+          191,
+          200
+        ],
+        "source_point_count": 5
+      }
+    },
+    {
+      "kind": "rounded_coordinates",
+      "message": "box edges were rounded outward to VOC's integer 1-based inclusive pixel grid",
+      "image": "yard.png",
+      "shape_index": 1,
+      "label": "dog",
+      "details": {
+        "source_box_px": [
+          50.0,
+          70.5,
+          190.25,
+          200.00000000999998
+        ],
+        "output_box_px": [
+          50.0,
+          70.0,
+          191.0,
+          200.0
+        ],
+        "delta_px": {
+          "xmin": 0.0,
+          "ymin": -0.5,
+          "xmax": 0.75,
+          "ymax": -9.999979511121637e-09
+        },
+        "max_abs_delta_px": 0.75,
+        "output_bbox_voc": [
+          51,
+          71,
+          191,
+          200
+        ]
+      }
+    },
+    {
+      "kind": "polygon_to_box",
+      "message": "polygon was converted to its enclosing bounding box because Pascal VOC XML cannot store polygons",
+      "image": "yard.png",
+      "shape_index": 2,
+      "label": "dog",
+      "details": {
+        "source_geometry": "polygon",
+        "target_geometry": "box",
+        "source_bbox_px": [
+          220.00000000000003,
+          99.99999998999999,
+          310.0,
+          219.99999999
+        ],
+        "output_box_px": [
+          220.0,
+          100.0,
+          310.0,
+          220.0
+        ],
+        "output_bbox_voc": [
+          221,
+          101,
+          310,
+          220
+        ],
+        "source_point_count": 4
+      }
+    }
+  ],
+  "notes": []
+}
